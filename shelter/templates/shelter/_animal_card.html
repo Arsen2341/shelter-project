@@ -1,0 +1,15 @@
+<div class="card h-100 shadow-sm">
+  {% if a.photo %}
+  <img src="{{ a.photo.url }}" class="card-img-top animal-photo" alt="Фото: {{ a.name }}">
+  {% else %}
+  <div class="animal-photo placeholder-photo" role="img" aria-label="Фото відсутнє">🐾</div>
+  {% endif %}
+  <div class="card-body">
+    <h5 class="card-title mb-1">{{ a.name }}</h5>
+    <p class="text-muted small mb-2">{{ a.species }}{% if a.breed %} · {{ a.breed }}{% endif %} · {{ a.get_sex_display }} · {{ a.age_display }}</p>
+    <span class="badge status-{{ a.status }}">{{ a.get_status_display }}</span>
+  </div>
+  <div class="card-footer bg-white border-0 pb-3">
+    <a href="{% url 'animal_detail' a.pk %}" class="btn btn-outline-primary btn-sm">Докладніше</a>
+  </div>
+</div>

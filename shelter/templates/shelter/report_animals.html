@@ -1,0 +1,17 @@
+{% extends 'shelter/base.html' %}
+{% block title %}Реєстр тварин{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3 no-print">
+  <h1 class="h3 mb-0">Реєстр тварин притулку</h1>
+  <button class="btn btn-outline-secondary" onclick="window.print()">Друк</button>
+</div>
+<h1 class="h4 print-only">Реєстр тварин притулку станом на {% now "d.m.Y" %}</h1>
+<table class="table table-bordered table-sm">
+  <thead><tr><th>№</th><th>Кличка</th><th>Вид</th><th>Стать</th><th>Вік</th><th>Вакцинація</th><th>Стерилізація</th><th>Надійшов</th><th>Статус</th></tr></thead>
+  <tbody>{% for a in animals %}
+  <tr><td>{{ forloop.counter }}</td><td>{{ a.name }}</td><td>{{ a.species }}</td><td>{{ a.get_sex_display }}</td><td>{{ a.age_display }}</td>
+      <td>{{ a.is_vaccinated|yesno:"так,ні" }}</td><td>{{ a.is_sterilized|yesno:"так,ні" }}</td><td>{{ a.arrived_at|date:"d.m.Y" }}</td><td>{{ a.get_status_display }}</td></tr>
+  {% empty %}<tr><td colspan="9" class="text-center text-muted">—</td></tr>{% endfor %}</tbody>
+</table>
+<p>Усього записів: {{ animals|length }}</p>
+{% endblock %}

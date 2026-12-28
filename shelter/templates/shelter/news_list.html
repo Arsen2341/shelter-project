@@ -1,0 +1,17 @@
+{% extends 'shelter/base.html' %}
+{% block title %}Новини{% endblock %}
+{% block content %}
+<h1 class="h3 mb-3">Новини притулку</h1>
+{% for n in page %}
+<article class="card mb-3"><div class="card-body">
+  <h2 class="h5"><a class="text-decoration-none" href="{% url 'news_detail' n.pk %}">{{ n.title }}</a></h2>
+  <p class="small text-muted">{{ n.published_at|date:"d.m.Y" }}</p>
+  <p class="mb-0">{{ n.text|truncatewords:40 }}</p>
+</div></article>
+{% empty %}<p class="text-muted">Новин поки немає.</p>{% endfor %}
+{% if page.paginator.num_pages > 1 %}
+<nav><ul class="pagination">
+  {% for i in page.paginator.page_range %}<li class="page-item {% if i == page.number %}active{% endif %}"><a class="page-link" href="?page={{ i }}">{{ i }}</a></li>{% endfor %}
+</ul></nav>
+{% endif %}
+{% endblock %}

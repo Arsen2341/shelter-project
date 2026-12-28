@@ -1,0 +1,26 @@
+{% extends 'shelter/base.html' %}
+{% block content %}
+<section class="hero rounded-3 p-4 p-md-5 mb-4">
+  <h1 class="display-6 fw-bold">Подаруйте тварині домівку</h1>
+  <p class="lead mb-3">Перегляньте тварин, які шукають родину, подайте заявку на усиновлення онлайн або станьте волонтером.</p>
+  <a class="btn btn-primary btn-lg me-2" href="{% url 'animal_list' %}">Переглянути тварин</a>
+  <a class="btn btn-outline-secondary btn-lg" href="{% url 'volunteer_create' %}">Стати волонтером</a>
+</section>
+
+<h2 class="h4 mb-3">Шукають господаря</h2>
+<div class="row g-3 mb-4">
+  {% for a in animals %}<div class="col-12 col-md-6 col-lg-4">{% include 'shelter/_animal_card.html' %}</div>
+  {% empty %}<p class="text-muted">Наразі немає тварин, що шукають домівку.</p>{% endfor %}
+</div>
+
+<h2 class="h4 mb-3">Новини</h2>
+<div class="row g-3">
+  {% for n in news %}
+  <div class="col-12 col-md-4"><div class="card h-100"><div class="card-body">
+    <h5 class="card-title"><a href="{% url 'news_detail' n.pk %}" class="text-decoration-none">{{ n.title }}</a></h5>
+    <p class="small text-muted">{{ n.published_at|date:"d.m.Y" }}</p>
+    <p class="card-text">{{ n.text|truncatewords:25 }}</p>
+  </div></div></div>
+  {% empty %}<p class="text-muted">Новин поки немає.</p>{% endfor %}
+</div>
+{% endblock %}

@@ -1,0 +1,11 @@
+{% extends 'shelter/base.html' %}
+{% block title %}Стати волонтером{% endblock %}
+{% block content %}
+<div class="row justify-content-center"><div class="col-12 col-md-8 col-lg-6">
+  <h1 class="h3 mb-3">Заявка волонтера</h1>
+  <form method="post" novalidate>{% csrf_token %}
+    {% include 'shelter/_form.html' %}
+    <button class="btn btn-primary" type="submit">Надіслати</button>
+  </form>
+</div></div>
+{% endblock %}

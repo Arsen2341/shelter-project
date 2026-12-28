@@ -1,0 +1,12 @@
+{% extends 'shelter/base.html' %}
+{% block title %}Заявка на усиновлення{% endblock %}
+{% block content %}
+<div class="row justify-content-center"><div class="col-12 col-md-8 col-lg-6">
+  <h1 class="h3 mb-3">Заявка на усиновлення: {{ animal.name }}</h1>
+  <form method="post" novalidate>{% csrf_token %}
+    {% include 'shelter/_form.html' %}
+    <button class="btn btn-primary" type="submit">Надіслати заявку</button>
+    <a class="btn btn-link" href="{% url 'animal_detail' animal.pk %}">Скасувати</a>
+  </form>
+</div></div>
+{% endblock %}

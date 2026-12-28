@@ -1,0 +1,36 @@
+{% extends 'shelter/base.html' %}
+{% block title %}{{ animal.name }} — Притулок{% endblock %}
+{% block content %}
+<nav aria-label="breadcrumb"><ol class="breadcrumb">
+  <li class="breadcrumb-item"><a href="{% url 'animal_list' %}">Тварини</a></li>
+  <li class="breadcrumb-item active">{{ animal.name }}</li>
+</ol></nav>
+<div class="row g-4">
+  <div class="col-12 col-md-5">
+    {% if animal.photo %}<img src="{{ animal.photo.url }}" class="img-fluid rounded" alt="Фото: {{ animal.name }}">
+    {% else %}<div class="placeholder-photo rounded detail-photo" role="img" aria-label="Фото відсутнє">🐾</div>{% endif %}
+  </div>
+  <div class="col-12 col-md-7">
+    <h1 class="h2">{{ animal.name }} <span class="badge status-{{ animal.status }} fs-6 align-middle">{{ animal.get_status_display }}</span></h1>
+    <dl class="row mb-3">
+      <dt class="col-5 col-sm-4">Вид</dt><dd class="col-7 col-sm-8">{{ animal.species }}</dd>
+      <dt class="col-5 col-sm-4">Порода</dt><dd class="col-7 col-sm-8">{{ animal.breed|default:"—" }}</dd>
+      <dt class="col-5 col-sm-4">Стать</dt><dd class="col-7 col-sm-8">{{ animal.get_sex_display }}</dd>
+      <dt class="col-5 col-sm-4">Вік</dt><dd class="col-7 col-sm-8">{{ animal.age_display }}</dd>
+      <dt class="col-5 col-sm-4">Вакцинація</dt><dd class="col-7 col-sm-8">{{ animal.is_vaccinated|yesno:"так,ні" }}</dd>
+      <dt class="col-5 col-sm-4">Стерилізація</dt><dd class="col-7 col-sm-8">{{ animal.is_sterilized|yesno:"так,ні" }}</dd>
+      <dt class="col-5 col-sm-4">У притулку з</dt><dd class="col-7 col-sm-8">{{ animal.arrived_at|date:"d.m.Y" }}</dd>
+    </dl>
+    <p>{{ animal.description|linebreaksbr }}</p>
+    {% if animal.status == 'available' %}
+      {% if has_active %}
+        <div class="alert alert-info">Ви вже подали заявку на цю тварину. Статус — у розділі <a href="{% url 'my_requests' %}">«Мої заявки»</a>.</div>
+      {% else %}
+        <a class="btn btn-primary btn-lg" href="{% url 'adoption_create' animal.pk %}">Подати заявку на усиновлення</a>
+      {% endif %}
+    {% else %}
+      <div class="alert alert-secondary">Ця тварина наразі недоступна для усиновлення.</div>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

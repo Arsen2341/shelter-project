@@ -1,0 +1,10 @@
+{% extends 'shelter/base.html' %}
+{% block title %}{{ item.title }}{% endblock %}
+{% block content %}
+<article class="col-lg-8">
+  <h1 class="h3">{{ item.title }}</h1>
+  <p class="small text-muted">{{ item.published_at|date:"d.m.Y H:i" }}</p>
+  <p>{{ item.text|linebreaks }}</p>
+  <a href="{% url 'news_list' %}">← Усі новини</a>
+</article>
+{% endblock %}

@@ -1,0 +1,19 @@
+{% extends 'shelter/base.html' %}
+{% block title %}Журнал заявок{% endblock %}
+{% block content %}
+<h1 class="h3 mb-3 no-print">Журнал заявок на усиновлення</h1>
+<form method="get" class="row g-2 mb-3 no-print">
+  <div class="col-auto"><label class="form-label" for="from">Від</label><input class="form-control" type="date" id="from" name="from" value="{{ date_from|date:'Y-m-d' }}"></div>
+  <div class="col-auto"><label class="form-label" for="to">До</label><input class="form-control" type="date" id="to" name="to" value="{{ date_to|date:'Y-m-d' }}"></div>
+  <div class="col-auto align-self-end"><button class="btn btn-primary" type="submit">Показати</button>
+    <button class="btn btn-outline-secondary" type="button" onclick="window.print()">Друк</button></div>
+</form>
+<h1 class="h4 print-only">Журнал заявок на усиновлення{% if date_from or date_to %} за період {{ date_from|date:"d.m.Y" }} – {{ date_to|date:"d.m.Y" }}{% endif %}</h1>
+<table class="table table-bordered table-sm">
+  <thead><tr><th>№</th><th>Дата</th><th>Тварина</th><th>Заявник</th><th>Телефон</th><th>Статус</th><th>Коментар</th></tr></thead>
+  <tbody>{% for r in items %}
+  <tr><td>{{ forloop.counter }}</td><td>{{ r.created_at|date:"d.m.Y H:i" }}</td><td>{{ r.animal.name }}</td>
+      <td>{{ r.user.get_full_name|default:r.user.username }}</td><td>{{ r.phone }}</td><td>{{ r.get_status_display }}</td><td>{{ r.admin_comment|default:"—" }}</td></tr>
+  {% empty %}<tr><td colspan="7" class="text-center text-muted">Заявок за вибраний період немає</td></tr>{% endfor %}</tbody>
+</table>
+{% endblock %}
